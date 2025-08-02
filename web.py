@@ -120,6 +120,7 @@ def update_ui_labels(ui_lang):
     labels = ui_langs[ui_lang]
     about = about_info[ui_lang]
 
+    lab_html = ""
     if ui_lang == "中文":
         lab_html = f'''
             <div style="display: flex; align-items: center; margin-top: 10px;">
@@ -131,12 +132,10 @@ def update_ui_labels(ui_lang):
                 </a>
             </div>
         '''
-    else:
-        lab_html = ""
 
     csie_logo_html_updated = f'''
         <div style="display: flex; align-items: center; margin-top:10px;">
-            <a href="https://csie2.fju.edu.tw/" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+            <a href="https://alienatfju.github.io/lab/" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
                 <img src="data:image/png;base64,{img1_base64}" style="width: 80px; margin-right: 10px;">
                 <span style="font-size: 18px; font-weight: bold;">
                     {'知識工程實驗室 / ' if ui_lang == '中文' else ''}Knowledge Engineering Lab
@@ -209,7 +208,7 @@ with gr.Blocks() as demo:
     lab_name_md = gr.HTML(value="")
     csie_logo_html = gr.HTML(f'''
         <div style="display: flex; align-items: center; margin-top:10px;">
-            <a href="https://csie2.fju.edu.tw/" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+            <a href="https://alienatfju.github.io/lab/" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
                 <img src="data:image/png;base64,{img1_base64}" style="width: 80px; margin-right: 10px;">
                 <span style="font-size: 18px; font-weight: bold;">
                     知識工程實驗室 / Knowledge Engineering Lab
