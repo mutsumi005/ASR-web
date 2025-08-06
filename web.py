@@ -120,19 +120,6 @@ def update_ui_labels(ui_lang):
     labels = ui_langs[ui_lang]
     about = about_info[ui_lang]
 
-    lab_html = ""
-    if ui_lang == "中文":
-        lab_html = f'''
-            <div style="display: flex; align-items: center; margin-top: 10px;">
-                <a href="https://alienatfju.github.io/lab/" target="_blank" style="display:flex; align-items:center; text-decoration:none; color:inherit;">
-                    <img src="data:image/png;base64,{img2_base64}" style="height:50px; margin-right:10px;">
-                    <span style="font-size:16px; font-weight:bold;">
-                        知識工程實驗室
-                    </span>
-                </a>
-            </div>
-        '''
-
     csie_logo_html_updated = f'''
         <div style="display: flex; align-items: center; margin-top:10px;">
             <a href="https://alienatfju.github.io/lab/" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
@@ -158,10 +145,8 @@ def update_ui_labels(ui_lang):
         gr.update(value=labels["output_note"]),
         gr.update(value=labels["transcribe"]),
         gr.update(value=labels["clear"]),
-        gr.update(value=about["developer"]),
-        gr.update(value=about["email"]),
+        gr.update(value=f"{about['developer']}<br>{about['email']}"),
         gr.update(value=csie_logo_html_updated),
-        gr.update(value=lab_html),
         gr.update(value=about["ack"]),
     )
 
@@ -169,19 +154,24 @@ def load_example_audio(filepath):
     return filepath
 
 # === 載入圖片 base64 ===
-img_asr_base64 = ""
 with open("asr.png", "rb") as f:
     img_asr_base64 = base64.b64encode(f.read()).decode()
 
-img1_base64 = ""
 with open("CSIE logo.png", "rb") as f:
     img1_base64 = base64.b64encode(f.read()).decode()
 
-img2_base64 = ""
 with open("輔大資工.png", "rb") as f:
     img2_base64 = base64.b64encode(f.read()).decode()
 
-with gr.Blocks() as demo:
+# === 建立 Gradio UI ===
+with gr.Blocks(css="""
+#developer_md {
+    margin-top: 0rem !important;
+    margin-bottom: 0rem !important;
+    line-height: 1.2 !important;
+}
+""") as demo:
+
     ui_lang_choice = gr.Radio(["中文", "English"], value="中文", label="介面語言")
 
     title = gr.HTML(f'''
@@ -203,9 +193,11 @@ with gr.Blocks() as demo:
     transcribe_btn = gr.Button(ui_langs["中文"]["transcribe"])
     clear_btn = gr.Button(ui_langs["中文"]["clear"])
 
-    developer_md = gr.Markdown(about_info["中文"]["developer"])
-    email_md = gr.Markdown(about_info["中文"]["email"])
-    lab_name_md = gr.HTML(value="")
+    developer_md = gr.Markdown(
+        "**系統開發：李偉源 / 徐嘉連**<br>**電子郵件：alien@csie.fju.edu.tw**",
+        elem_id="developer_md"
+    )
+
     csie_logo_html = gr.HTML(f'''
         <div style="display: flex; align-items: center; margin-top:10px;">
             <a href="https://alienatfju.github.io/lab/" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
@@ -216,6 +208,7 @@ with gr.Blocks() as demo:
             </a>
         </div>
     ''')
+
     ack_md = gr.Markdown(about_info["中文"]["ack"])
     fudan_logo_html = gr.HTML(f'''
         <a href="https://csie2.fju.edu.tw/" target="_blank" style="display:inline-block; margin-top:10px;">
@@ -225,8 +218,6 @@ with gr.Blocks() as demo:
 
     with gr.Column():
         developer_md
-        email_md
-        lab_name_md
         csie_logo_html
         ack_md
         fudan_logo_html
@@ -237,14 +228,12 @@ with gr.Blocks() as demo:
         outputs=[
             title, ui_lang_choice, example_selector, audio_input, output_text,
             rom_note, transcribe_btn, clear_btn,
-            developer_md, email_md, csie_logo_html, lab_name_md, ack_md
+            developer_md, csie_logo_html, ack_md
         ]
     )
 
     example_selector.change(fn=load_example_audio, inputs=example_selector, outputs=audio_input)
-
     transcribe_btn.click(fn=transcribe_trimmed, inputs=audio_input, outputs=output_text)
-
     clear_btn.click(fn=lambda: "", inputs=[], outputs=output_text)
 
 if __name__ == "__main__":
