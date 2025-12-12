@@ -183,13 +183,14 @@ with gr.Blocks(css="""
 
     example_selector = gr.Dropdown(
         choices=example_files,
-        value=example_files[0],
+        value=None,
         label=ui_langs["中文"]["select_example"],
     )
-    audio_input = gr.Audio(type="filepath", label=ui_langs["中文"]["upload"])
-    output_text = gr.Textbox(label=ui_langs["中文"]["output"])
-    rom_note = gr.Markdown(ui_langs["中文"]["output_note"])
+    audio_input = gr.Audio(type="filepath", label=ui_langs["中文"]["upload"], value=None)  # 預設空
 
+    output_text = gr.Textbox(label=ui_langs["中文"]["output"], value="")  # 預設空
+
+    rom_note = gr.Markdown("") 
     transcribe_btn = gr.Button(ui_langs["中文"]["transcribe"])
     clear_btn = gr.Button(ui_langs["中文"]["clear"])
 
